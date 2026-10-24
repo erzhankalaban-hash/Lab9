@@ -18,6 +18,7 @@
         button { padding: 6px 14px; margin-top: 12px; cursor: pointer; }
         .error { color: #c53030; margin: 4px 0 0; }
         .inline { display: inline; }
+        .footer { text-align: center; padding: 16px; color: #4a5568; border-top: 1px solid #e2e8f0; margin-top: 32px; }
 
         .pagination { display: flex; list-style: none; padding: 0; gap: 6px; }
         .pagination li a, .pagination li span { display: block; padding: 6px 12px; border: 1px solid #cbd5e0; text-decoration: none; color: #2d3748; border-radius: 4px; }
@@ -29,9 +30,13 @@
 <nav class="topnav">
     <a href="{{ route('home') }}">Головна</a>
     <a href="{{ route('players.index') }}">Гравці</a>
+    <a href="{{ route('stats.pages') }}">Статистика</a>
 </nav>
 <main>
     @yield('content')
 </main>
+<footer class="footer">
+    &copy; 2026 Спортивний клуб &middot; Шиш Іван, група РС-41
+</footer>
 </body>
 </html>
