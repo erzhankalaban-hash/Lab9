@@ -1,6 +1,6 @@
 <?php
 
-namespace Database\Seeders;
+namespace database;
 
 use App\Models\Player;
 use App\Models\Tournament;
