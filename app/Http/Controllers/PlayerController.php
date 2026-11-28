@@ -44,7 +44,10 @@ class PlayerController extends Controller
     {
         $data = $request->validated();
 
-        $player = Player::create(Arr::except($data, ['tournaments']));
+        $player = Player::create(array_merge(
+            Arr::except($data, ['tournaments']),
+            ['user_id' => auth()->id()]
+        ));
         $player->tournaments()->sync($data['tournaments'] ?? []);
 
         return redirect()->route('players.index');

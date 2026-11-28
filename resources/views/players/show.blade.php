@@ -22,14 +22,16 @@
         @endforelse
     </p>
 
-    <p><a href="{{ route('players.edit', $player) }}">Редагувати</a></p>
+    @auth
+        <p><a href="{{ route('players.edit', $player) }}">Редагувати</a></p>
 
-    <form method="POST" action="{{ route('players.destroy', $player) }}"
-          onsubmit="return confirm('Видалити гравця?')">
-        @csrf
-        @method('DELETE')
-        <button type="submit">Видалити</button>
-    </form>
+        <form method="POST" action="{{ route('players.destroy', $player) }}"
+              onsubmit="return confirm('Видалити гравця?')">
+            @csrf
+            @method('DELETE')
+            <button type="submit">Видалити</button>
+        </form>
+    @endauth
 
     <p><a href="{{ route('players.index') }}">Повернутися до списку</a></p>
 @endsection

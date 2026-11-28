@@ -6,11 +6,14 @@
     <title>@yield('title', 'Спортивний клуб')</title>
     <style>
         body { font-family: Arial, sans-serif; margin: 0; background: #f5f6f8; color: #222; }
-        .topnav { background: #2d3748; padding: 14px 24px; display: flex; justify-content: space-between; }
+        .topnav { background: #2d3748; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
         .topnav a { color: #fff; text-decoration: none; margin-right: 20px; }
         .topnav a:hover { text-decoration: underline; }
         .topnav .lang a { margin: 0 0 0 10px; padding: 2px 8px; border: 1px solid #718096; border-radius: 4px; }
         .topnav .lang a.active { background: #fff; color: #2d3748; }
+        .topnav form { display: inline; }
+        .topnav .linkbtn { background: none; border: none; color: #fff; cursor: pointer; font: inherit; padding: 0; margin: 0; }
+        .topnav .linkbtn:hover { text-decoration: underline; }
         main { max-width: 900px; margin: 24px auto; background: #fff; padding: 24px; border-radius: 6px; }
         table { width: 100%; border-collapse: collapse; margin: 16px 0; }
         th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e2e8f0; }
@@ -27,6 +30,7 @@
         .meta { color: #718096; font-size: 14px; margin: 0 0 8px; }
         .badge { background: #edf2f7; border-radius: 4px; padding: 1px 6px; font-size: 12px; margin-right: 4px; }
         .fallback { background: #fefcbf; }
+        .flash { background: #c6f6d5; border: 1px solid #9ae6b4; border-radius: 4px; padding: 8px 12px; margin-bottom: 12px; }
         fieldset { border: 1px solid #e2e8f0; margin: 12px 0; padding: 8px 14px; }
 
         .pagination { display: flex; list-style: none; padding: 0; gap: 6px; }
@@ -41,12 +45,29 @@
 @endphp
 <nav class="topnav">
     <div>
+        {{-- Публічні пункти меню: бачать усі --}}
         <a href="{{ route('home') }}">Головна</a>
         <a href="{{ route('players.index') }}">Гравці</a>
         <a href="{{ route('tournaments.index') }}">Турніри</a>
         <a href="{{ route('news.index') }}">Новини</a>
-        <a href="{{ route('news.admin') }}">Керування новинами</a>
         <a href="{{ route('stats.pages') }}">Статистика</a>
+
+        {{-- Пункти лише для користувачів, що увійшли --}}
+        @auth
+            <a href="{{ route('news.admin') }}">Керування новинами</a>
+            <a href="{{ route('dashboard') }}">Мій кабінет</a>
+            <a href="{{ route('profile.edit') }}">Мій профіль</a>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="linkbtn">Вийти ({{ auth()->user()->name }})</button>
+            </form>
+        @endauth
+
+        {{-- Пункти лише для гостей --}}
+        @guest
+            <a href="{{ route('login') }}">Увійти</a>
+            <a href="{{ route('register') }}">Реєстрація</a>
+        @endguest
     </div>
     <div class="lang">
         @foreach ($locales as $l)

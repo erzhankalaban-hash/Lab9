@@ -5,7 +5,9 @@
 @section('content')
     <h1>Гравці</h1>
 
-    <p><a href="{{ route('players.create') }}">Додати гравця</a></p>
+    @auth
+        <p><a href="{{ route('players.create') }}">Додати гравця</a></p>
+    @endauth
 
     @php
         $currentSort = request('sort');
@@ -69,7 +71,9 @@
             <th>{!! $sortLink('country', 'Країна') !!}</th>
             <th>{!! $sortLink('birth', 'Дата нар.') !!}</th>
             <th>{!! $sortLink('tournaments', 'Турніри') !!}</th>
-            <th>Дії</th>
+            @auth
+                <th>Дії</th>
+            @endauth
         </tr>
         </thead>
         <tbody>
@@ -89,19 +93,21 @@
                         <span class="badge">{{ $tournament->name }}</span>
                     @endforeach
                 </td>
-                <td>
-                    <a href="{{ route('players.edit', $player) }}">Редагувати</a>
-                    <form method="POST" action="{{ route('players.destroy', $player) }}" class="inline"
-                          onsubmit="return confirm('Видалити гравця?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit">Видалити</button>
-                    </form>
-                </td>
+                @auth
+                    <td>
+                        <a href="{{ route('players.edit', $player) }}">Редагувати</a>
+                        <form method="POST" action="{{ route('players.destroy', $player) }}" class="inline"
+                              onsubmit="return confirm('Видалити гравця?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit">Видалити</button>
+                        </form>
+                    </td>
+                @endauth
             </tr>
         @empty
             <tr>
-                <td colspan="8">Гравців не знайдено.</td>
+                <td colspan="{{ auth()->check() ? 8 : 7 }}">Гравців не знайдено.</td>
             </tr>
         @endforelse
         </tbody>

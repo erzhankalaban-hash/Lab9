@@ -15,6 +15,7 @@ class Player extends Model
         'birth_date',
         'phone',
         'country_code',
+        'user_id',
     ];
 
     protected $casts = [
@@ -24,6 +25,11 @@ class Player extends Model
     public function country(): BelongsTo
     {
         return $this->belongsTo(Country::class, 'country_code', 'code');
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function tournaments(): BelongsToMany
