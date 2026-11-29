@@ -7,7 +7,10 @@ use App\Http\Controllers\TournamentController;
 use Illuminate\Support\Facades\Route;
 
 Route::resource('players', PlayerController::class)->except(['index', 'show']);
-Route::resource('tournaments', TournamentController::class)->except(['index', 'show']);
+
+Route::middleware('permission:manageTournaments')->group(function () {
+    Route::resource('tournaments', TournamentController::class)->except(['index', 'show']);
+});
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

@@ -9,6 +9,7 @@ use App\Models\Tournament;
 use App\Queries\PlayerFilter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Gate;
 
 class PlayerController extends Controller
 {
@@ -34,6 +35,8 @@ class PlayerController extends Controller
 
     public function create()
     {
+        Gate::authorize('create', Player::class);
+
         $countries = Country::orderBy('name')->get();
         $tournaments = Tournament::orderBy('name')->pluck('name', 'id');
 
@@ -42,6 +45,8 @@ class PlayerController extends Controller
 
     public function store(PlayerRequest $request)
     {
+        Gate::authorize('create', Player::class);
+
         $data = $request->validated();
 
         $player = Player::create(array_merge(
@@ -62,6 +67,8 @@ class PlayerController extends Controller
 
     public function edit(Player $player)
     {
+        Gate::authorize('update', $player);
+
         $countries = Country::orderBy('name')->get();
         $tournaments = Tournament::orderBy('name')->pluck('name', 'id');
 
@@ -70,6 +77,8 @@ class PlayerController extends Controller
 
     public function update(PlayerRequest $request, Player $player)
     {
+        Gate::authorize('update', $player);
+
         $data = $request->validated();
 
         $player->update(Arr::except($data, ['tournaments']));
@@ -80,6 +89,8 @@ class PlayerController extends Controller
 
     public function destroy(Player $player)
     {
+        Gate::authorize('delete', $player);
+
         $player->delete();
 
         return redirect()->route('players.index');

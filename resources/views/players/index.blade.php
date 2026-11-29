@@ -5,9 +5,9 @@
 @section('content')
     <h1>Гравці</h1>
 
-    @auth
+    @can('createPlayer')
         <p><a href="{{ route('players.create') }}">Додати гравця</a></p>
-    @endauth
+    @endcan
 
     @php
         $currentSort = request('sort');
@@ -95,13 +95,22 @@
                 </td>
                 @auth
                     <td>
-                        <a href="{{ route('players.edit', $player) }}">Редагувати</a>
-                        <form method="POST" action="{{ route('players.destroy', $player) }}" class="inline"
-                              onsubmit="return confirm('Видалити гравця?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit">Видалити</button>
-                        </form>
+                        @can('update', $player)
+                            <a href="{{ route('players.edit', $player) }}">Редагувати</a>
+                        @endcan
+                        @can('delete', $player)
+                            <form method="POST" action="{{ route('players.destroy', $player) }}" class="inline"
+                                  onsubmit="return confirm('Видалити гравця?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit">Видалити</button>
+                            </form>
+                        @endcan
+                        @cannot('update', $player)
+                            @cannot('delete', $player)
+                                —
+                            @endcannot
+                        @endcannot
                     </td>
                 @endauth
             </tr>
