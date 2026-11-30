@@ -50,11 +50,23 @@
         <a href="{{ route('players.index') }}">Гравці</a>
         <a href="{{ route('tournaments.index') }}">Турніри</a>
         <a href="{{ route('news.index') }}">Новини</a>
-        <a href="{{ route('stats.pages') }}">Статистика</a>
 
-        {{-- Пункти лише для користувачів, що увійшли --}}
+        {{-- Пункти залежно від прав поточного користувача --}}
+        @can('viewStats')
+            <a href="{{ route('stats.pages') }}">Статистика</a>
+        @endcan
+
         @auth
-            <a href="{{ route('news.admin') }}">Керування новинами</a>
+            @can('manageNews')
+                <a href="{{ route('news.admin') }}">Керування новинами</a>
+            @endcan
+            @can('manageTournaments')
+                <a href="{{ route('tournaments.create') }}">Додати турнір</a>
+            @endcan
+            @can('manageUsers')
+                <a href="{{ route('users.index') }}">Користувачі</a>
+            @endcan
+
             <a href="{{ route('dashboard') }}">Мій кабінет</a>
             <a href="{{ route('profile.edit') }}">Мій профіль</a>
             <form method="POST" action="{{ route('logout') }}">
